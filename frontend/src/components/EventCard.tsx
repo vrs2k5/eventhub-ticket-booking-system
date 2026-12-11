@@ -1,3 +1,4 @@
+import { useCurrentTime } from "../hooks/useCurrentTime";
 import { useState } from "react";
 import {
   CalendarDays,
@@ -22,8 +23,9 @@ export default function EventCard({
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
+  const now = useCurrentTime();
   const soldOut = event.seatsAvailable === 0;
-  const isPast = new Date(event.dateTime).getTime() <= Date.now();
+  const isPast = new Date(event.dateTime).getTime() <= now;
 
   const invalidQuantity =
     !Number.isInteger(tickets) ||
@@ -170,3 +172,4 @@ export default function EventCard({
     </article>
   );
 }
+

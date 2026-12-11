@@ -1,3 +1,4 @@
+import { useCurrentTime } from "../hooks/useCurrentTime";
 import { useEffect, useState } from "react";
 import {
   Ticket,
@@ -15,6 +16,7 @@ import type { Booking } from "../types";
 import { formatDate, formatPrice } from "../utils/format";
 
 export default function MyBookingsPage() {
+  const now = useCurrentTime();
   const { session } = useAuth();
   const token = session?.token ?? "";
 
@@ -193,7 +195,7 @@ export default function MyBookingsPage() {
 
           const isPast =
             !event ||
-            new Date(event.dateTime).getTime() <= Date.now();
+            new Date(event.dateTime).getTime() <= now;
 
           const canCancel =
             booking.status === "CONFIRMED" && !isPast;
@@ -294,3 +296,4 @@ export default function MyBookingsPage() {
     </section>
   );
 }
+
