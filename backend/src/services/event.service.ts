@@ -1,35 +1,37 @@
+import type { Prisma } from "@prisma/client";
 import { prisma } from "../config/database";
+import { BusinessError } from "../utils/business-error";
+import { MAX_SEAT_CAPACITY } from "../constants/booking.constants";
+
 import type {
   CreateEventInput,
+  SearchEventInput,
+  UpdateEventInput,
 } from "../validators/event.validator";
 
 export async function createEvent(input: CreateEventInput) {
   return prisma.event.create({
     data: {
-      eventCode: input.eventCode,
-      name: input.name,
-      venue: input.venue,
-      category: input.category,
+      ...input,
       dateTime: new Date(input.dateTime),
-      ticketPrice: input.ticketPrice,
-      seatsAvailable: input.seatsAvailable,
     },
   });
 }
 
-import type { Prisma } from "@prisma/client";
-import type {
-  SearchEventInput,
-} from "../validators/event.validator";
-
-export async function findUpcomingEvents(
-  filters: SearchEventInput = {}
-) {
+function buildUpcomingEventFilters(
+  filters: SearchEventInput
+): Prisma.EventWhereInput {
   const now = new Date();
 
   const where: Prisma.EventWhereInput = {
     dateTime: {
       gt: now,
+      gte: filters.fromDate
+        ? new Date(filters.fromDate)
+        : undefined,
+      lte: filters.toDate
+        ? new Date(filters.toDate)
+        : undefined,
     },
   };
 
@@ -64,30 +66,20 @@ export async function findUpcomingEvents(
     };
   }
 
-  if (filters.fromDate || filters.toDate) {
-    where.dateTime = {
-      gt: now,
-      gte: filters.fromDate
-        ? new Date(filters.fromDate)
-        : undefined,
-      lte: filters.toDate
-        ? new Date(filters.toDate)
-        : undefined,
-    };
-  }
+  return where;
+}
 
+export async function findUpcomingEvents(
+  filters: SearchEventInput = {}
+) {
   return prisma.event.findMany({
-    where,
+    where: buildUpcomingEventFilters(filters),
     orderBy: [
       { dateTime: "asc" },
       { id: "asc" },
     ],
   });
 }
-
-import type {
-  UpdateEventInput,
-} from "../validators/event.validator";
 
 export async function updateEvent(
   id: string,
@@ -112,15 +104,16 @@ export async function deleteEvent(id: string) {
   });
 }
 
-import { BusinessError } from "../utils/business-error";
-
-export async function addEventSeats(id: string, seats: number) {
+export async function addEventSeats(
+  id: string,
+  seats: number
+) {
   return prisma.$transaction(async (tx) => {
     const updated = await tx.event.updateMany({
       where: {
         id,
         seatsAvailable: {
-          lte: 2147483647 - seats,
+          lte: MAX_SEAT_CAPACITY - seats,
         },
       },
       data: {
@@ -139,7 +132,10 @@ export async function addEventSeats(id: string, seats: number) {
         throw new BusinessError(404, "Event not found");
       }
 
-      throw new BusinessError(409, "Seat capacity limit exceeded");
+      throw new BusinessError(
+        409,
+        "Seat capacity limit exceeded"
+      );
     }
 
     const event = await tx.event.findUniqueOrThrow({
@@ -158,8 +154,14 @@ export async function addEventSeats(id: string, seats: number) {
 
     const bookedSeats = confirmed._sum.tickets ?? 0;
 
-    if (event.seatsAvailable + bookedSeats > 2147483647) {
-      throw new BusinessError(409, "Seat capacity limit exceeded");
+    if (
+      event.seatsAvailable + bookedSeats >
+      MAX_SEAT_CAPACITY
+    ) {
+      throw new BusinessError(
+        409,
+        "Seat capacity limit exceeded"
+      );
     }
 
     return event;

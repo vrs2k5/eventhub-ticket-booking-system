@@ -1,3 +1,4 @@
+import { MAX_SEAT_CAPACITY, MAX_BOOKING_TOTAL } from "../constants/booking.constants";
 import { prisma } from "../config/database";
 import { BusinessError } from "../utils/business-error";
 
@@ -55,7 +56,7 @@ export async function bookTickets(
 
     const totalPrice = event.ticketPrice.mul(tickets);
 
-    if (totalPrice.gt("999999999999.99")) {
+    if (totalPrice.gt(MAX_BOOKING_TOTAL)) {
       throw new BusinessError(
         400,
         "Booking total exceeds supported amount"
@@ -121,7 +122,7 @@ export async function cancelBooking(
           gt: new Date(),
         },
         seatsAvailable: {
-          lte: 2147483647 - booking.tickets,
+          lte: MAX_SEAT_CAPACITY - booking.tickets,
         },
       },
       data: {
@@ -162,3 +163,4 @@ export async function cancelBooking(
     });
   });
 }
+

@@ -1,3 +1,4 @@
+import { MAX_SEAT_CAPACITY } from "../constants/booking.constants";
 import { z } from "zod";
 
 export const createEventSchema = z.strictObject({
@@ -13,7 +14,7 @@ export const createEventSchema = z.strictObject({
   seatsAvailable: z.number()
     .int()
     .min(0)
-    .max(2147483647),
+    .max(MAX_SEAT_CAPACITY),
 });
 
 export type CreateEventInput = z.infer<
@@ -77,7 +78,8 @@ export type UpdateEventInput = z.infer<
 >;
 
 export const addSeatsSchema = z.strictObject({
-  seats: z.number().int().positive().max(2147483647),
+  seats: z.number().int().positive().max(MAX_SEAT_CAPACITY),
 });
 
 export type AddSeatsInput = z.infer<typeof addSeatsSchema>;
+

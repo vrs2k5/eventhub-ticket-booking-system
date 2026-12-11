@@ -1,12 +1,14 @@
+import { MAX_SEAT_CAPACITY } from "../constants/booking.constants";
 import { z } from "zod";
 
 export const createBookingSchema = z.strictObject({
   tickets: z.number()
     .int()
     .positive()
-    .max(2147483647),
+    .max(MAX_SEAT_CAPACITY),
 });
 
 export type CreateBookingInput = z.infer<
   typeof createBookingSchema
 >;
+
