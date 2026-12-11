@@ -1,3 +1,4 @@
+import MyBookingsPage from "./pages/MyBookingsPage";
 import EventsPage from "./pages/EventsPage";
 import { Routes, Route, Navigate } from "react-router-dom";
 import LoginPage from "./pages/LoginPage";
@@ -39,7 +40,7 @@ export default function App() {
 
           <Route
             path="/bookings"
-            element={<Placeholder title="My Bookings" />}
+            element={<MyBookingsPage />}
           />
 
           <Route element={<AdminRoute />}>
@@ -58,4 +59,5 @@ export default function App() {
     </Routes>
   );
 }
+
 
