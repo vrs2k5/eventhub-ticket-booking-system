@@ -1,3 +1,4 @@
+import EventsPage from "./pages/EventsPage";
 import { Routes, Route, Navigate } from "react-router-dom";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
@@ -33,7 +34,7 @@ export default function App() {
         <Route element={<DashboardLayout />}>
           <Route
             path="/events"
-            element={<Placeholder title="Upcoming Events" />}
+            element={<EventsPage />}
           />
 
           <Route
@@ -57,3 +58,4 @@ export default function App() {
     </Routes>
   );
 }
+
