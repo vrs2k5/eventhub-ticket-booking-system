@@ -16,3 +16,71 @@ export async function createEvent(input: CreateEventInput) {
     },
   });
 }
+
+import type { Prisma } from "@prisma/client";
+import type {
+  SearchEventInput,
+} from "../validators/event.validator";
+
+export async function findUpcomingEvents(
+  filters: SearchEventInput = {}
+) {
+  const now = new Date();
+
+  const where: Prisma.EventWhereInput = {
+    dateTime: {
+      gt: now,
+    },
+  };
+
+  if (filters.name) {
+    where.name = {
+      contains: filters.name,
+      mode: "insensitive",
+    };
+  }
+
+  if (filters.venue) {
+    where.venue = {
+      contains: filters.venue,
+      mode: "insensitive",
+    };
+  }
+
+  if (filters.category) {
+    where.category = {
+      equals: filters.category,
+      mode: "insensitive",
+    };
+  }
+
+  if (
+    filters.minPrice !== undefined ||
+    filters.maxPrice !== undefined
+  ) {
+    where.ticketPrice = {
+      gte: filters.minPrice,
+      lte: filters.maxPrice,
+    };
+  }
+
+  if (filters.fromDate || filters.toDate) {
+    where.dateTime = {
+      gt: now,
+      gte: filters.fromDate
+        ? new Date(filters.fromDate)
+        : undefined,
+      lte: filters.toDate
+        ? new Date(filters.toDate)
+        : undefined,
+    };
+  }
+
+  return prisma.event.findMany({
+    where,
+    orderBy: [
+      { dateTime: "asc" },
+      { id: "asc" },
+    ],
+  });
+}

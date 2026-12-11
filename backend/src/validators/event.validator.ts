@@ -19,3 +19,47 @@ export const createEventSchema = z.strictObject({
 export type CreateEventInput = z.infer<
   typeof createEventSchema
 >;
+
+const searchPrice = z.string()
+  .trim()
+  .regex(/^\d+(\.\d{1,2})?$/)
+  .transform(Number)
+  .pipe(z.number().min(0).max(9999999999.99));
+
+export const searchEventSchema = z.strictObject({
+  name: z.string().trim().min(1).max(200).optional(),
+  venue: z.string().trim().min(1).max(200).optional(),
+  category: z.string().trim().min(1).max(100).optional(),
+  minPrice: searchPrice.optional(),
+  maxPrice: searchPrice.optional(),
+  fromDate: z.iso.datetime({ offset: true }).optional(),
+  toDate: z.iso.datetime({ offset: true }).optional(),
+}).superRefine((data, ctx) => {
+  if (
+    data.minPrice !== undefined &&
+    data.maxPrice !== undefined &&
+    data.minPrice > data.maxPrice
+  ) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["maxPrice"],
+      message: "Maximum price must not be less than minimum price",
+    });
+  }
+
+  if (
+    data.fromDate &&
+    data.toDate &&
+    new Date(data.fromDate) > new Date(data.toDate)
+  ) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["toDate"],
+      message: "End date must not be before start date",
+    });
+  }
+});
+
+export type SearchEventInput = z.infer<
+  typeof searchEventSchema
+>;

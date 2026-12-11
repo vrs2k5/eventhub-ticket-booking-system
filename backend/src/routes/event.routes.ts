@@ -5,9 +5,23 @@ import {
 } from "../middleware/auth.middleware";
 import {
   createEventHandler,
+  listEventsHandler,
+  searchEventsHandler,
 } from "../controllers/event.controller";
 
 const router = Router();
+
+router.get(
+  "/",
+  authenticate,
+  listEventsHandler
+);
+
+router.get(
+  "/search",
+  authenticate,
+  searchEventsHandler
+);
 
 router.post(
   "/",
