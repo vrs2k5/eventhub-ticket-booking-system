@@ -1,38 +1,23 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
+import DashboardLayout from "./components/DashboardLayout";
 import {
   ProtectedRoute,
   GuestRoute,
+  AdminRoute,
 } from "./components/ProtectedRoute";
-import { useAuth } from "./hooks/useAuth";
 
-function DashboardPlaceholder() {
-  const { session, logout } = useAuth();
-
+function Placeholder({ title }: { title: string }) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-100 p-6">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
-        <h1 className="text-2xl font-bold">
-          Welcome, {session?.user.name}
-        </h1>
-
-        <p className="mt-2 text-slate-600">
-          Role: {session?.user.role}
-        </p>
-
-        <p className="mt-2 text-green-600">
-          Authentication successful!
-        </p>
-
-        <button
-          onClick={logout}
-          className="mt-6 rounded-lg bg-slate-900 px-5 py-3 text-white"
-        >
-          Logout
-        </button>
-      </div>
-    </main>
+    <section>
+      <h1 className="text-3xl font-bold text-slate-900">
+        {title}
+      </h1>
+      <p className="mt-2 text-slate-500">
+        This page is under development.
+      </p>
+    </section>
   );
 }
 
@@ -45,10 +30,30 @@ export default function App() {
       </Route>
 
       <Route element={<ProtectedRoute />}>
-        <Route path="/events" element={<DashboardPlaceholder />} />
+        <Route element={<DashboardLayout />}>
+          <Route
+            path="/events"
+            element={<Placeholder title="Upcoming Events" />}
+          />
+
+          <Route
+            path="/bookings"
+            element={<Placeholder title="My Bookings" />}
+          />
+
+          <Route element={<AdminRoute />}>
+            <Route
+              path="/admin"
+              element={<Placeholder title="Admin Dashboard" />}
+            />
+          </Route>
+        </Route>
       </Route>
 
-      <Route path="*" element={<Navigate to="/events" replace />} />
+      <Route
+        path="*"
+        element={<Navigate to="/events" replace />}
+      />
     </Routes>
   );
 }
