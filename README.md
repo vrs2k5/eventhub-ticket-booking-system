@@ -1,4 +1,4 @@
-# EventHub - Event Ticket Booking System
+﻿# EventHub - Event Ticket Booking System
 
 A full-stack event ticket booking application developed for the
 Incubyte Software Craftsperson Apprenticeship assessment.
@@ -646,3 +646,37 @@ Venkata Ramana Sai Nimmakanti
 
 Developed for the Incubyte Software Craftsperson
 Apprenticeship assessment.
+
+## Application Gallery
+
+### Login
+
+![Login](screenshots/01-login.png)
+
+### Register
+
+![Register](screenshots/02-register.png)
+
+### Event Search Interface
+
+![Event Search Interface](screenshots/03-event-search-interface.png)
+
+### Booking Confirmed
+
+![Booking Confirmed](screenshots/05-booking-confirmed.png)
+
+### Booking Cancelled
+
+![Booking Cancelled](screenshots/06-booking-cancelled.png)
+
+### Admin Dashboard
+
+![Admin Dashboard](screenshots/07-admin-dashboard.png)
+
+### Empty Bookings
+
+![Empty Bookings](screenshots/09-empty-bookings.png)
+
+### Event Created
+
+![Event Created](screenshots/10-event-created.png)
