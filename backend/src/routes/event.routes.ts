@@ -10,6 +10,9 @@ import {
   updateEventHandler,
   deleteEventHandler,
 } from "../controllers/event.controller";
+import {
+  bookTicketsHandler,
+} from "../controllers/booking.controller";
 
 const router = Router();
 
@@ -44,6 +47,12 @@ router.delete(
   authenticate,
   requireAdmin,
   deleteEventHandler
+);
+
+router.post(
+  "/:id/book",
+  authenticate,
+  bookTicketsHandler
 );
 
 export default router;
