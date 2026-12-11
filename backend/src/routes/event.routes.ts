@@ -3,56 +3,37 @@ import {
   authenticate,
   requireAdmin,
 } from "../middleware/auth.middleware";
+
 import {
   createEventHandler,
   listEventsHandler,
   searchEventsHandler,
   updateEventHandler,
   deleteEventHandler,
+  addSeatsHandler,
 } from "../controllers/event.controller";
-import {
-  bookTicketsHandler,
-} from "../controllers/booking.controller";
+
+import { bookTicketsHandler } from "../controllers/booking.controller";
 
 const router = Router();
 
-router.get(
-  "/",
-  authenticate,
-  listEventsHandler
-);
+router.get("/", authenticate, listEventsHandler);
 
-router.get(
-  "/search",
-  authenticate,
-  searchEventsHandler
-);
+router.get("/search", authenticate, searchEventsHandler);
 
-router.post(
-  "/",
-  authenticate,
-  requireAdmin,
-  createEventHandler
-);
+router.post("/", authenticate, requireAdmin, createEventHandler);
 
-router.put(
-  "/:id",
-  authenticate,
-  requireAdmin,
-  updateEventHandler
-);
+router.put("/:id", authenticate, requireAdmin, updateEventHandler);
 
-router.delete(
-  "/:id",
-  authenticate,
-  requireAdmin,
-  deleteEventHandler
-);
+router.delete("/:id", authenticate, requireAdmin, deleteEventHandler);
+
+router.post("/:id/book", authenticate, bookTicketsHandler);
 
 router.post(
-  "/:id/book",
+  "/:id/add-seats",
   authenticate,
-  bookTicketsHandler
+  requireAdmin,
+  addSeatsHandler
 );
 
 export default router;

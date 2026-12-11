@@ -111,3 +111,57 @@ export async function deleteEvent(id: string) {
     where: { id },
   });
 }
+
+import { BusinessError } from "../utils/business-error";
+
+export async function addEventSeats(id: string, seats: number) {
+  return prisma.$transaction(async (tx) => {
+    const updated = await tx.event.updateMany({
+      where: {
+        id,
+        seatsAvailable: {
+          lte: 2147483647 - seats,
+        },
+      },
+      data: {
+        seatsAvailable: {
+          increment: seats,
+        },
+      },
+    });
+
+    if (updated.count === 0) {
+      const event = await tx.event.findUnique({
+        where: { id },
+      });
+
+      if (!event) {
+        throw new BusinessError(404, "Event not found");
+      }
+
+      throw new BusinessError(409, "Seat capacity limit exceeded");
+    }
+
+    const event = await tx.event.findUniqueOrThrow({
+      where: { id },
+    });
+
+    const confirmed = await tx.booking.aggregate({
+      where: {
+        eventId: id,
+        status: "CONFIRMED",
+      },
+      _sum: {
+        tickets: true,
+      },
+    });
+
+    const bookedSeats = confirmed._sum.tickets ?? 0;
+
+    if (event.seatsAvailable + bookedSeats > 2147483647) {
+      throw new BusinessError(409, "Seat capacity limit exceeded");
+    }
+
+    return event;
+  });
+}

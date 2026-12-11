@@ -75,3 +75,9 @@ export const updateEventSchema = createEventSchema
 export type UpdateEventInput = z.infer<
   typeof updateEventSchema
 >;
+
+export const addSeatsSchema = z.strictObject({
+  seats: z.number().int().positive().max(2147483647),
+});
+
+export type AddSeatsInput = z.infer<typeof addSeatsSchema>;

@@ -200,3 +200,47 @@ export async function deleteEventHandler(
     });
   }
 }
+
+import { addSeatsSchema } from "../validators/event.validator";
+import { addEventSeats } from "../services/event.service";
+import { BusinessError } from "../utils/business-error";
+
+export async function addSeatsHandler(req: Request, res: Response) {
+  const id = req.params.id;
+
+  if (typeof id !== "string") {
+    return res.status(400).json({
+      message: "Invalid event ID",
+    });
+  }
+
+  const result = addSeatsSchema.safeParse(req.body);
+
+  if (!result.success) {
+    return res.status(400).json({
+      message: "Invalid seat quantity",
+      errors: result.error.issues.map((issue) => ({
+        field: issue.path.join("."),
+        message: issue.message,
+      })),
+    });
+  }
+
+  try {
+    const event = await addEventSeats(id, result.data.seats);
+
+    return res.status(200).json({ event });
+  } catch (error) {
+    if (error instanceof BusinessError) {
+      return res.status(error.statusCode).json({
+        message: error.message,
+      });
+    }
+
+    console.error("Seat addition failed");
+
+    return res.status(500).json({
+      message: "Internal server error",
+    });
+  }
+}
