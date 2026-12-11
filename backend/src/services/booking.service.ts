@@ -73,3 +73,92 @@ export async function bookTickets(
     });
   });
 }
+
+export async function findMyBookings(userId: string) {
+  return prisma.booking.findMany({
+    where: { userId },
+    include: {
+      event: true,
+    },
+    orderBy: [
+      { bookedAt: "desc" },
+      { id: "asc" },
+    ],
+  });
+}
+
+export async function cancelBooking(
+  userId: string,
+  bookingId: string
+) {
+  return prisma.$transaction(async (tx) => {
+    const booking = await tx.booking.findUnique({
+      where: { id: bookingId },
+    });
+
+    if (!booking) {
+      throw new BusinessError(404, "Booking not found");
+    }
+
+    if (booking.userId !== userId) {
+      throw new BusinessError(
+        403,
+        "You can only cancel your own bookings"
+      );
+    }
+
+    if (booking.status !== "CONFIRMED") {
+      throw new BusinessError(
+        409,
+        "Booking is already cancelled"
+      );
+    }
+
+    const restored = await tx.event.updateMany({
+      where: {
+        id: booking.eventId,
+        dateTime: {
+          gt: new Date(),
+        },
+        seatsAvailable: {
+          lte: 2147483647 - booking.tickets,
+        },
+      },
+      data: {
+        seatsAvailable: {
+          increment: booking.tickets,
+        },
+      },
+    });
+
+    if (restored.count === 0) {
+      throw new BusinessError(
+        409,
+        "Cannot cancel after the event starts or when seat capacity is exceeded"
+      );
+    }
+
+    const cancelled = await tx.booking.updateMany({
+      where: {
+        id: bookingId,
+        userId,
+        status: "CONFIRMED",
+      },
+      data: {
+        status: "CANCELLED",
+        cancelledAt: new Date(),
+      },
+    });
+
+    if (cancelled.count === 0) {
+      throw new BusinessError(
+        409,
+        "Booking is already cancelled"
+      );
+    }
+
+    return tx.booking.findUniqueOrThrow({
+      where: { id: bookingId },
+    });
+  });
+}
