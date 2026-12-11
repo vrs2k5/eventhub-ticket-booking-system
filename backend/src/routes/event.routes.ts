@@ -7,6 +7,8 @@ import {
   createEventHandler,
   listEventsHandler,
   searchEventsHandler,
+  updateEventHandler,
+  deleteEventHandler,
 } from "../controllers/event.controller";
 
 const router = Router();
@@ -28,6 +30,20 @@ router.post(
   authenticate,
   requireAdmin,
   createEventHandler
+);
+
+router.put(
+  "/:id",
+  authenticate,
+  requireAdmin,
+  updateEventHandler
+);
+
+router.delete(
+  "/:id",
+  authenticate,
+  requireAdmin,
+  deleteEventHandler
 );
 
 export default router;

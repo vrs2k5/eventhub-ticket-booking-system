@@ -97,3 +97,106 @@ export async function searchEventsHandler(
     });
   }
 }
+
+import {
+  updateEventSchema,
+} from "../validators/event.validator";
+
+import {
+  updateEvent,
+  deleteEvent,
+} from "../services/event.service";
+
+export async function updateEventHandler(
+  req: Request,
+  res: Response
+) {
+  const id = req.params.id;
+
+  if (typeof id !== "string") {
+    return res.status(400).json({
+      message: "Invalid event ID",
+    });
+  }
+
+  const result = updateEventSchema.safeParse(req.body);
+
+  if (!result.success) {
+    return res.status(400).json({
+      message: "Invalid event details",
+      errors: result.error.issues.map((issue) => ({
+        field: issue.path.join("."),
+        message: issue.message,
+      })),
+    });
+  }
+
+  try {
+    const event = await updateEvent(id, result.data);
+
+    return res.status(200).json({ event });
+  } catch (error) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError
+    ) {
+      if (error.code === "P2025") {
+        return res.status(404).json({
+          message: "Event not found",
+        });
+      }
+
+      if (error.code === "P2002") {
+        return res.status(409).json({
+          message: "Event code already exists",
+        });
+      }
+    }
+
+    console.error("Event update failed");
+
+    return res.status(500).json({
+      message: "Internal server error",
+    });
+  }
+}
+
+export async function deleteEventHandler(
+  req: Request,
+  res: Response
+) {
+  const id = req.params.id;
+
+  if (typeof id !== "string") {
+    return res.status(400).json({
+      message: "Invalid event ID",
+    });
+  }
+
+  try {
+    await deleteEvent(id);
+
+    return res.status(204).send();
+  } catch (error) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError
+    ) {
+      if (error.code === "P2025") {
+        return res.status(404).json({
+          message: "Event not found",
+        });
+      }
+
+      if (error.code === "P2003") {
+        return res.status(409).json({
+          message: "Cannot delete an event with existing bookings",
+        });
+      }
+    }
+
+    console.error("Event deletion failed");
+
+    return res.status(500).json({
+      message: "Internal server error",
+    });
+  }
+}

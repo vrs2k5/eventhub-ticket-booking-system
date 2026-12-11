@@ -63,3 +63,15 @@ export const searchEventSchema = z.strictObject({
 export type SearchEventInput = z.infer<
   typeof searchEventSchema
 >;
+
+export const updateEventSchema = createEventSchema
+  .omit({ seatsAvailable: true })
+  .partial()
+  .refine(
+    (data) => Object.keys(data).length > 0,
+    "At least one field must be provided"
+  );
+
+export type UpdateEventInput = z.infer<
+  typeof updateEventSchema
+>;

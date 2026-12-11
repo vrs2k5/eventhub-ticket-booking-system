@@ -84,3 +84,30 @@ export async function findUpcomingEvents(
     ],
   });
 }
+
+import type {
+  UpdateEventInput,
+} from "../validators/event.validator";
+
+export async function updateEvent(
+  id: string,
+  input: UpdateEventInput
+) {
+  const { dateTime, ...fields } = input;
+
+  return prisma.event.update({
+    where: { id },
+    data: {
+      ...fields,
+      ...(dateTime !== undefined
+        ? { dateTime: new Date(dateTime) }
+        : {}),
+    },
+  });
+}
+
+export async function deleteEvent(id: string) {
+  return prisma.event.delete({
+    where: { id },
+  });
+}
