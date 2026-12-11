@@ -1,6 +1,10 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "../config/database";
-import type { RegisterInput } from "../validators/auth.validator";
+import type {
+  RegisterInput,
+  LoginInput,
+} from "../validators/auth.validator";
+import { generateToken } from "../utils/jwt";
 
 const SALT_ROUNDS = 12;
 
@@ -24,4 +28,35 @@ export async function registerUser(input: RegisterInput) {
       role: true,
     },
   });
+}
+
+export async function loginUser(input: LoginInput) {
+  const user = await prisma.user.findUnique({
+    where: { email: input.email },
+  });
+
+  if (!user) {
+    return null;
+  }
+
+  const passwordMatches = await bcrypt.compare(
+    input.password,
+    user.passwordHash
+  );
+
+  if (!passwordMatches) {
+    return null;
+  }
+
+  const token = generateToken(user.id, user.role);
+
+  return {
+    token,
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    },
+  };
 }
