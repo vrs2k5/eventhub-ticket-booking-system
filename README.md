@@ -1,4 +1,4 @@
-﻿# EventHub - Event Ticket Booking System
+# EventHub - Event Ticket Booking System
 
 A full-stack event ticket booking application developed for the
 Incubyte Software Craftsperson Apprenticeship assessment.
@@ -581,6 +581,8 @@ Automated frontend and browser tests are not included.
   security configuration.
 
 ## Dependency Security and Reproducibility
+
+See the [Dependency Security Report](reports/dependency-security-report.md) for detailed advisory references, dependency exposure, and remediation recommendations.
 
 A fresh repository clone was independently verified using Node.js 22.19.0, npm 10.9.3, and an isolated PostgreSQL 16 container.
 
