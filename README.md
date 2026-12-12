@@ -84,7 +84,7 @@ flowchart TD
 ### Project Structure
 
 ```text
-event-ticket-booking-system/
+eventhub-ticket-booking-system/
 |-- backend/
 |   |-- prisma/
 |   |   |-- migrations/
@@ -134,8 +134,10 @@ event-ticket-booking-system/
 
 ### 1. Clone the repository
 
-Clone this repository using its GitHub URL and open the
-event-ticket-booking-system directory.
+```powershell
+git clone https://github.com/vrs2k5/eventhub-ticket-booking-system.git
+cd eventhub-ticket-booking-system
+```
 
 ### 2. Start PostgreSQL
 
@@ -657,11 +659,10 @@ generated code against actual runtime behaviour.
 AI-assisted Git commits include the following attribution:
 
 ```text
-Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+Co-authored-by: ChatGPT <chatgpt@ai-assistance.invalid>
 ```
 
-AI conversation records are maintained in the prompts
-directory for transparency and assessment review.
+AI conversation records are maintained in the [prompts directory](prompts/README.md) for transparency and assessment review.
 
 ## Author
 
@@ -670,7 +671,7 @@ Venkata Ramana Sai Nimmakanti
 Developed for the Incubyte Software Craftsperson
 Apprenticeship assessment.
 
-**Note on GitHub contributor attribution:** All project commits were authored under my GitHub account (vrs2k5). ChatGPT was recorded as a co-author to comply with the assessment's AI usage policy. GitHub may associate the AI co-author email addresses with unrelated GitHub accounts. These accounts were not involved in the development of this project.
+**Note on AI attribution:** All project commits were authored under my GitHub account (vrs2k5). ChatGPT assistance is acknowledged through Git co-author trailers. The AI co-author email uses a non-routable placeholder to avoid incorrectly attributing contributions to unrelated GitHub accounts. It does not represent an official OpenAI email address.
 
 ## Application Gallery
 
