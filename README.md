@@ -670,6 +670,8 @@ Venkata Ramana Sai Nimmakanti
 Developed for the Incubyte Software Craftsperson
 Apprenticeship assessment.
 
+**Note on GitHub contributor attribution:** All project commits were authored under my GitHub account (vrs2k5). ChatGPT was recorded as a co-author to comply with the assessment's AI usage policy. GitHub may associate the AI co-author email addresses with unrelated GitHub accounts. These accounts were not involved in the development of this project.
+
 ## Application Gallery
 
 ### Login
