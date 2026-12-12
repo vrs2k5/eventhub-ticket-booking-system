@@ -580,6 +580,27 @@ Automated frontend and browser tests are not included.
   Production hosting requires additional deployment and
   security configuration.
 
+## Dependency Security and Reproducibility
+
+A fresh repository clone was independently verified using Node.js 22.19.0, npm 10.9.3, and an isolated PostgreSQL 16 container.
+
+Both database migrations were successfully applied to fresh application and test databases.
+
+All 114 automated tests passed across 10 test files.
+
+Statement coverage: 82.32%.
+
+Branch coverage: 82.27%.
+
+Function coverage: 90.32%.
+
+Backend and frontend production builds completed successfully.
+
+Frontend lint completed with zero warnings and zero errors.
+
+The frontend dependency audit reported zero vulnerabilities. The backend npm audit reported 11 dependency vulnerabilities (5 moderate, 4 high, and 2 critical), associated with the Prisma and Vitest dependency chains. Four high-severity findings remained when development dependencies were omitted.
+
+The tested dependency versions have been retained for assessment reproducibility because the suggested fixes require breaking major-version upgrades. These findings remain unresolved and should be remediated and regression-tested before production deployment.
 ## Screenshots
 
 Application screenshots are stored in the screenshots

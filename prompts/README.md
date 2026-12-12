@@ -6,6 +6,8 @@ ChatGPT
 
 ## Complete Development Conversation
 
+Main development conversation:https://chatgpt.com/share/6b1d4ae6-e398-83ee-b45c-a8216b82ab5f
+
 
 
 ## Scope of AI Assistance
@@ -23,3 +25,4 @@ ChatGPT
 
 Detailed AI usage and reflection are documented in
 the My AI Usage section of the main README.
+
