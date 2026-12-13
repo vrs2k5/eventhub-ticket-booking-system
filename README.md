@@ -11,6 +11,42 @@ seat availability.
 The application emphasizes test-driven development, clean code,
 data integrity, authentication and transactional consistency.
 
+## Live Demo
+
+- **Application:** https://eventhub-ticket-booking-system.netlify.app/
+- **Backend API:** https://eventhub-backend-7byd.onrender.com
+- **API Health Check:** https://eventhub-ticket-booking-system.netlify.app/api/health
+
+### Cloud Deployment
+
+| Component | Hosting Platform |
+| --- | --- |
+| Frontend | Netlify |
+| Backend | Render |
+| PostgreSQL Database | Neon |
+
+The frontend forwards API requests to the Render backend
+through Netlify proxy rules. The backend connects to Neon
+PostgreSQL using Prisma ORM.
+
+Both database migrations have been applied to the cloud
+database.
+
+Users can register a regular account to explore events,
+book tickets and manage their bookings.
+
+Administrator credentials are intentionally kept private.
+
+### Hosting Limitations
+
+The application uses free-tier cloud hosting. The Render
+backend may experience cold-start delays after inactivity.
+Please allow up to a minute for the initial request and
+retry if necessary.
+
+This deployment is intended for assessment and demonstration
+purposes, not production use. No real payments are processed.
+
 ## Project Highlights
 
 - 114 passing automated backend tests across 10 test suites.
@@ -55,13 +91,14 @@ data integrity, authentication and transactional consistency.
 | Styling | Tailwind CSS, Lucide React |
 | Navigation | React Router |
 | Backend | Node.js, Express, TypeScript |
-| Database | PostgreSQL 16 |
+| Database | PostgreSQL 16 (local), PostgreSQL 18 (Neon) |
 | ORM | Prisma |
 | Authentication | JWT, bcryptjs |
 | Validation | Zod |
 | Testing | Vitest, Supertest |
 | Code Quality | TypeScript, Oxlint |
 | Infrastructure | Docker Compose |
+| Cloud Hosting | Netlify, Render, Neon |
 | Version Control | Git |
 
 ## Architecture
@@ -107,6 +144,7 @@ eventhub-ticket-booking-system/
 |   |-- .env.example
 |   `-- .env.test.example
 |-- frontend/
+|   |-- netlify.toml
 |   `-- src/
 |       |-- api/
 |       |-- components/
@@ -578,9 +616,11 @@ Automated frontend and browser tests are not included.
 - Dates are displayed in the browser's local timezone.
 - Ticket prices are displayed in INR.
 - No payment gateway is included.
-- The application is configured for local development.
-  Production hosting requires additional deployment and
-  security configuration.
+- A cloud-hosted assessment demo is available using
+  Netlify, Render and Neon.
+- Free-tier hosting may introduce cold-start delays.
+- Additional security hardening and dependency remediation
+  are required before production use.
 
 ## Dependency Security and Reproducibility
 
@@ -629,6 +669,11 @@ partner throughout this assessment.
 - Building frontend components and API integration.
 - Reviewing test results and code quality.
 - Preparing documentation and setup instructions.
+- Configuring cloud deployment using Neon, Render and Netlify.
+- Troubleshooting database connectivity and deployment issues.
+- Configuring API proxy rules and client-side routing.
+- Assisting with administrator credential security and JWT
+  secret rotation.
 
 ### Reflection
 
